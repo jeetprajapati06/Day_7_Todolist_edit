@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <main class="todo-app">
+        <section class="todo-card">
+            <header class="todo-header">
+                <div>
+                    <h1>My Todo List</h1>
+                </div>
+                <span class="badge">3 tasks</span>
+            </header>
+
+            <form class="todo-form">
+                <label class="input-group" for="todo-input">
+                    <input id="todo-input" type="text" placeholder="Add a new task..." />
+                    <button type="submit">Add</button>
+                </label>
+            </form>
+
+            <div class="todo-list">
+                <article class="todo-item completed">
+                    <span class="todo-text">Buy groceries</span>
+                    <button class="todo-action">Delete</button>
+                </article>
+                <article class="todo-item">
+                    <span class="todo-text">Finish the project sketch</span>
+                    <button class="todo-action">Delete</button>
+                </article>
+                <article class="todo-item">
+                    <span class="todo-text">Read for 30 minutes</span>
+                    <button class="todo-action">Delete</button>
+                </article>
+            </div>
+
+            <footer class="todo-footer">
+                <span>3 items left</span>
+                <div class="filters">
+                    <button class="filter active">All</button>
+                    <button class="filter">Active</button>
+                    <button class="filter">Completed</button>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+   <script src="js/script.js"></script>
+</body>
+</html>

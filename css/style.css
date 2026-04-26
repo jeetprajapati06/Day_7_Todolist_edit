@@ -1,0 +1,209 @@
+
+        :root {
+    --bg: #f5f7ff;
+    --card: #ffffff;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --primary: #4f46e5;
+    --primary-soft: rgba(79, 70, 229, 0.1);
+    --shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: radial-gradient(circle at top, #eef2ff 0%, transparent 40%),
+        linear-gradient(180deg, #f8fafc 0%, #f8fafc 100%);
+    color: var(--text);
+}
+
+.todo-app {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+}
+
+.todo-card {
+    width: min(520px, 100%);
+    background: var(--card);
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    padding: 2rem;
+}
+
+.todo-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.todo-header h1 {
+    margin: 0 0 0.35rem;
+    font-size: clamp(1.75rem, 3vw, 2.4rem);
+}
+
+.todo-header p {
+    margin: 0;
+    color: var(--muted);
+    line-height: 1.55;
+}
+
+.badge {
+    padding: 0.75rem 1rem;
+    border-radius: 999px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.todo-form {
+    margin-bottom: 1.5rem;
+}
+
+.input-group {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.75rem;
+    width: 100%;
+}
+
+.todo-form input {
+    width: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    font-size: 1rem;
+    color: var(--text);
+    outline: none;
+}
+
+.todo-form input:focus {
+    border-color: rgba(79, 70, 229, 0.55);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.08);
+}
+.edit-btn {
+  border: none;
+  background: rgba(59,130,246,0.1);
+  color: #2563eb;
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  margin-right: 5px;
+  cursor: pointer;
+}
+
+.todo-form button {
+    padding: 1rem 1.3rem;
+    border: none;
+    border-radius: 14px;
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.todo-form button:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+.todo-list {
+    display: grid;
+    gap: 0.85rem;
+}
+
+.todo-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.1rem;
+    border-radius: 16px;
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    background: #f8fafc;
+}
+
+.todo-item.completed {
+    background: #eef2ff;
+}
+
+.todo-text {
+    font-size: 1rem;
+}
+
+.todo-item.completed .todo-text {
+    text-decoration: line-through;
+    color: var(--muted);
+}
+
+.todo-action {
+    border: none;
+    border-radius: 12px;
+    padding: 0.7rem 0.9rem;
+    background: rgba(239, 68, 68, 0.1);
+    color: #b91c1c;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.todo-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    color: var(--muted);
+}
+
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter {
+    border: 1px solid transparent;
+    border-radius: 999px;
+    padding: 0.75rem 1rem;
+    background: #f3f4f6;
+    color: var(--muted);
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.filter:hover,
+.filter.active {
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-color: rgba(79, 70, 229, 0.15);
+}
+
+@media (max-width: 480px) {
+    .todo-card {
+        padding: 1.5rem;
+    }
+
+    .todo-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .input-group {
+        grid-template-columns: 1fr;
+    }
+
+    .todo-form button {
+        width: 100%;
+    }
+}
